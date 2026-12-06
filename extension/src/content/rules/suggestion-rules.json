@@ -1,0 +1,87 @@
+[
+  {
+    "id": "suggested.posts.header.exact",
+    "category": "suggestedPosts",
+    "surface": "newsFeed",
+    "supportedHost": ["facebook.com", "www.facebook.com"],
+    "criterion": "headerLabel",
+    "evidence": "headerLabel",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": ["Suggested for you", "Suggested post"],
+      "vi": ["Được đề xuất cho bạn", "Bài viết được đề xuất"]
+    },
+    "version": "1.3.0",
+    "fixture": "suggested-post",
+    "enabled": true
+  },
+  {
+    "id": "suggested.people.module",
+    "category": "people",
+    "surface": "newsFeed",
+    "supportedHost": ["facebook.com", "www.facebook.com"],
+    "criterion": "peopleModule",
+    "evidence": "peopleModule",
+    "targetContainer": "module",
+    "confidence": "high",
+    "languages": {
+      "en": ["People you may know", "People you might know", "Friend suggestions", "Suggested friends"],
+      "vi": ["Những người bạn có thể biết", "Người bạn có thể biết", "Gợi ý kết bạn", "Đề xuất kết bạn"]
+    },
+    "version": "1.3.0",
+    "fixture": "people-module",
+    "enabled": true
+  },
+  {
+    "id": "suggested.groups.module",
+    "category": "groups",
+    "surface": "newsFeed",
+    "supportedHost": ["facebook.com", "www.facebook.com"],
+    "criterion": "groupsModule",
+    "evidence": "groupsModule",
+    "targetContainer": "module",
+    "confidence": "high",
+    "languages": {
+      "en": ["Suggested groups", "Groups you may like", "Groups you might like", "Groups you should join", "Groups to join", "Groups you can join"],
+      "vi": ["Nhóm được đề xuất", "Nhóm bạn có thể thích", "Nhóm bạn nên tham gia", "Gợi ý nhóm", "Nhóm bạn có thể tham gia", "Nhóm nên tham gia"]
+    },
+    "version": "1.3.0",
+    "fixture": "suggested-groups-module",
+    "enabled": true
+  },
+  {
+    "id": "suggested.pages.module",
+    "category": "pages",
+    "surface": "newsFeed",
+    "supportedHost": ["facebook.com", "www.facebook.com"],
+    "criterion": "pagesModule",
+    "evidence": "pagesModule",
+    "targetContainer": "module",
+    "confidence": "high",
+    "languages": {
+      "en": ["Suggested pages", "Pages you may like", "Pages you might like", "Pages to follow", "Pages you can follow"],
+      "vi": ["Trang được đề xuất", "Trang bạn có thể thích", "Gợi ý trang", "Trang nên theo dõi", "Trang bạn có thể theo dõi"]
+    },
+    "version": "1.3.0",
+    "fixture": "suggested-pages-module",
+    "enabled": true
+  },
+  {
+    "id": "suggested.stories.header.exact",
+    "category": "stories",
+    "surface": "newsFeed",
+    "supportedHost": ["facebook.com", "www.facebook.com"],
+    "criterion": "headerLabel",
+    "evidence": "headerLabel",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": ["Suggested stories", "Stories you may like"],
+      "vi": ["Tin nổi bật được đề xuất", "Tin bạn có thể thích", "Tin được đề xuất"]
+    },
+    "version": "1.3.0",
+    "fixture": "suggested-stories",
+    "enabled": true
+  }
+]

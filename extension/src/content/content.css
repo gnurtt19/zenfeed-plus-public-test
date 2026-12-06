@@ -1,0 +1,17 @@
+.zfp-hidden,
+.zfp-sidebar-hidden {
+  display: none !important;
+}
+
+.zfp-diagnostic-notice {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  inset: auto 16px 16px auto !important;
+  padding: 10px 14px !important;
+  max-width: calc(100vw - 32px) !important;
+  border-radius: 8px !important;
+  background: #123c32 !important;
+  color: #fff !important;
+  font: 14px system-ui, sans-serif !important;
+  pointer-events: none !important;
+}

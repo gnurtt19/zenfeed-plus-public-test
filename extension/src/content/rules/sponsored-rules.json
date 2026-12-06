@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sponsored.header.exact",
+    "category": "sponsored",
+    "surface": "newsFeed",
+    "supportedHost": [
+      "facebook.com",
+      "www.facebook.com"
+    ],
+    "criterion": "headerLabel",
+    "evidence": "headerLabel",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": [
+        "Sponsored",
+        "Paid partnership"
+      ],
+      "vi": [
+        "Được tài trợ",
+        "Quan hệ đối tác có trả phí"
+      ],
+      "de": [
+        "Gesponsert"
+      ],
+      "es": [
+        "Patrocinado",
+        "Publicidad"
+      ],
+      "fr": [
+        "Sponsorisé"
+      ],
+      "pt": [
+        "Patrocinado"
+      ],
+      "zh": [
+        "贊助",
+        "赞助"
+      ]
+    },
+    "version": "1.4.0",
+    "fixture": "sponsored-header",
+    "enabled": true
+  },
+  {
+    "id": "sponsored.header.accessible",
+    "category": "sponsored",
+    "surface": "newsFeed",
+    "supportedHost": [
+      "facebook.com",
+      "www.facebook.com"
+    ],
+    "criterion": "headerAdLink",
+    "evidence": "headerAdLink",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": [
+        "Ad",
+        "Sponsored",
+        "Sponsored content",
+        "Paid partnership"
+      ],
+      "vi": [
+        "Quảng cáo",
+        "Được tài trợ",
+        "Nội dung được tài trợ",
+        "Quan hệ đối tác có trả phí"
+      ],
+      "de": [
+        "Gesponsert",
+        "Anzeige"
+      ],
+      "es": [
+        "Patrocinado",
+        "Publicidad"
+      ],
+      "fr": [
+        "Sponsorisé",
+        "Publicité"
+      ],
+      "ja": [
+        "広告"
+      ],
+      "ko": [
+        "광고"
+      ],
+      "pt": [
+        "Patrocinado",
+        "Anúncio"
+      ],
+      "zh": [
+        "贊助",
+        "赞助",
+        "廣告",
+        "广告"
+      ]
+    },
+    "version": "1.4.1",
+    "fixture": "initial-positioned-ad",
+    "enabled": true
+  },
+  {
+    "id": "sponsored.header.disclosure",
+    "category": "sponsored",
+    "surface": "newsFeed",
+    "supportedHost": [
+      "facebook.com",
+      "www.facebook.com"
+    ],
+    "criterion": "headerAdDestination",
+    "evidence": "headerAdDestination",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": [
+        "Facebook ads disclosure"
+      ],
+      "vi": [
+        "Thông tin quảng cáo trên Facebook"
+      ]
+    },
+    "version": "1.4.0",
+    "fixture": "sponsored-disclosure",
+    "enabled": true
+  },
+  {
+    "id": "sponsored.card.structure",
+    "category": "sponsored",
+    "surface": "newsFeed",
+    "supportedHost": [
+      "facebook.com",
+      "www.facebook.com"
+    ],
+    "criterion": "adStructure",
+    "evidence": "adStructure",
+    "targetContainer": "card",
+    "confidence": "high",
+    "languages": {
+      "en": [
+        "Paid feed placement"
+      ],
+      "vi": [
+        "Vị trí quảng cáo trên Bảng tin"
+      ]
+    },
+    "version": "1.4.0",
+    "fixture": "sponsored-structure",
+    "enabled": true
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ZenFeed Plus",
+  "version": "1.4.2",
+  "description": "Locally hide sponsored and suggested Facebook feed cards.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://facebook.com/*", "https://www.facebook.com/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": {
+    "default_title": "ZenFeed Plus",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://facebook.com/*", "https://www.facebook.com/*"],
+      "js": [
+        "src/content/rules/bundled.js",
+        "src/content/rule-validator.js",
+        "src/content/rule-registry.js",
+        "src/content/rule-diagnostics.js",
+        "src/content/post-resolver.js",
+        "src/content/rule-engine.js",
+        "src/content/hide-manager.js",
+        "src/content/restore-manager.js",
+        "src/content/diagnostics.js",
+        "src/content/settings.js",
+        "src/content/i18n.js",
+        "src/content/session-stats.js",
+        "src/content/test-capture.js",
+        "src/content/sidebar-ads.js",
+        "src/content/feed-observer.js",
+        "src/content/index.js"
+      ],
+      "css": ["src/content/content.css"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ]
+}

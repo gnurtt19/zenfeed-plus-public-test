@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "version": "1.4.1",
+  "changelog": [
+    "Recognize inline SVG ad labels, tracking-only byline references, and unmarked feed rows with verified disclosures.",
+    "Hide verified right-column ads independently of News Feed cards and report their count."
+  ]
+}

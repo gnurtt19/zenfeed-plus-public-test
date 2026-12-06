@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>ZenFeed Windows fixture</title>
+<main role="feed">
+<article id="paid"><h2>Fixture author</h2><span>Sponsored</span><p data-ad-preview="message">Fixture</p></article>
+<section id="groups" role="region" aria-label="Suggested groups"><h2>Suggested groups</h2><a href="/groups/fixture">Group</a><button>Join</button></section>
+<section id="pages" role="region" aria-label="Suggested pages"><h2>Suggested pages</h2><a href="/pages/fixture">Page</a><button>Follow</button></section>
+<article id="organic"><h2>Fixture author</h2><p data-ad-preview="message">Sponsored Suggested groups Suggested pages</p></article>
+</main>
+<main aria-label="Synthetic home without a feed role">
+<div aria-posinset="1" id="marked"><div data-virtualized=""><div data-ad-rendering-role="profile_name"><h4>Fixture</h4></div><div data-ad-rendering-role="story_message">Fixture</div><button data-ad-rendering-role="cta-button">More</button></div></div>
+<div aria-posinset="2" id="ordinary"><div data-virtualized=""><div data-ad-rendering-role="profile_name"><h4>Fixture</h4></div><div data-ad-rendering-role="story_message">Fixture</div><button>Follow</button></div></div>
+<div aria-posinset="3" id="bareGroups"><h2>Suggested groups</h2><a href="/groups/fixture">Group</a><button>Join</button></div>
+<div aria-posinset="4" id="barePages"><h2>Suggested pages</h2><a href="/pages/fixture">Page</a><button>Follow</button></div>
+<div aria-posinset="5" id="ordinaryModule"><h2>Suggested pages</h2><p data-ad-preview="message">Fixture</p><a href="/pages/fixture">Page</a><button>Follow</button></div>
+<div role="dialog"><div aria-posinset="6" id="dialog"><h2>Suggested groups</h2><a href="/groups/fixture">Group</a><button>Join</button></div></div>
+</main>
+<!-- manifest-scripts -->
+<output id="result">PENDING</output>
+<script>
+(async () => {
+const runtime = ZenFeedPlus.ContentRuntime.start({forceActive:true,noStorage:true});
+const hidden = id => document.getElementById(id).classList.contains('zfp-hidden');
+const results = {};
+for (const id of ['paid','groups','pages','organic']) results[id] = hidden(id) === (id !== 'organic');
+for (const id of ['marked','bareGroups','barePages']) results[id] = hidden(id);
+for (const id of ['ordinary','ordinaryModule','dialog']) results[id] = !hidden(id);
+runtime.applySettings({groups:false});
+results.groupToggle = !hidden('groups') && hidden('pages') && hidden('paid');
+runtime.applySettings({groups:true,pages:false});
+results.pageToggle = hidden('groups') && !hidden('pages') && hidden('paid');
+runtime.applySettings({pages:true,sponsored:false});
+results.sponsoredToggle = hidden('groups') && hidden('pages') && !hidden('paid');
+runtime.applySettings({sponsored:true});
+const recycled = document.createElement('article');
+recycled.innerHTML = '<h2>Fixture</h2><span></span><p data-ad-preview="message">Fixture</p>';
+document.querySelector('main').append(recycled);
+const label = recycled.querySelector('span');
+label.textContent = 'Sponsored';
+label.setAttribute('title','Sponsored');
+label.setAttribute('aria-label','Sponsored');
+await new Promise(resolve => setTimeout(resolve,100));
+results.lateDisclosure = recycled.classList.contains('zfp-hidden');
+label.textContent = 'Today';
+label.removeAttribute('title');
+label.removeAttribute('aria-label');
+await new Promise(resolve => setTimeout(resolve,100));
+results.recycledOrganic = !recycled.classList.contains('zfp-hidden');
+document.querySelector('output').value = JSON.stringify(results);
+ZenFeedPlus.ContentRuntime.stop();
+})();
+</script>

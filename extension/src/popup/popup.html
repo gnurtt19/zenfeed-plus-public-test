@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZenFeed Plus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="mark" aria-hidden="true">Z+</div>
+      <div class="brand">
+        <h1>ZenFeed Plus</h1>
+        <p data-t="subtitle">A quieter Facebook feed</p>
+      </div>
+      <label class="language">
+        <span class="visually-hidden" data-t="language">Language</span>
+        <select id="language" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="dashboard" aria-labelledby="dashboard-heading">
+      <div class="dashboard-header"><h2 id="dashboard-heading" data-t="dashboard">This tab</h2><span id="engine-status"></span></div>
+      <dl class="metrics">
+        <div><dt data-t="scanned">Posts scanned</dt><dd id="scanned">—</dd></div>
+        <div><dt data-t="currentlyHidden">Currently hidden</dt><dd id="currentlyHidden">—</dd></div>
+        <div><dt data-t="sponsoredDetected">Sponsored detected</dt><dd id="sponsoredDetected">—</dd></div>
+        <div><dt data-t="sponsoredHidden">Sponsored hidden</dt><dd id="sponsoredHidden">—</dd></div>
+        <div><dt data-t="sidebarHidden">Right-column ads hidden</dt><dd id="sidebarHidden">—</dd></div>
+        <div><dt data-t="suggestedDetected">Suggestions detected</dt><dd id="suggestedDetected">—</dd></div>
+        <div><dt data-t="suggestedPostsHidden">Suggested posts hidden</dt><dd id="suggestedPostsHidden">—</dd></div>
+        <div><dt data-t="groupsHidden">Group suggestions hidden</dt><dd id="groupsHidden">—</dd></div>
+        <div><dt data-t="pagesHidden">Page suggestions hidden</dt><dd id="pagesHidden">—</dd></div>
+        <div><dt data-t="peopleHidden">Friend suggestions hidden</dt><dd id="peopleHidden">—</dd></div>
+      </dl>
+      <p class="activity"><span data-t="lastScan">Last scan</span> <time id="last-scan">—</time></p>
+    </section>
+
+    <details class="tester" id="tester">
+      <summary>
+        <span data-t="testerTitle">Debug &amp; reports</span>
+        <span id="tester-state" class="tester-state" aria-live="polite"></span>
+      </summary>
+      <div class="tester-body">
+        <p data-t="testerHint">Start capture, find the problem on Facebook, then reopen this panel to export. Capture lasts up to 10 minutes and clears when you reload.</p>
+        <p data-t="testerPrivacy">Reports contain no post text, names, links or HTML and stay on this device until you share them.</p>
+        <div class="tester-actions">
+          <button type="button" id="tester-start" data-t="testerStart" disabled>Start capture</button>
+          <button type="button" id="tester-stop" data-t="testerStop" hidden>Stop and clear</button>
+        </div>
+        <div id="tester-report" class="tester-report" hidden>
+          <p id="tester-expiry" class="tester-meta" hidden></p>
+          <button type="button" id="tester-pick" data-t="testerPick">Select a card on Facebook</button>
+          <p class="tester-meta" data-t="testerPickHint">Click a visible card within 20 seconds to select it without opening it. Press Escape to cancel. You can export without selecting a card.</p>
+          <p id="tester-selection" class="tester-meta" hidden></p>
+          <div class="tester-fields">
+            <label>
+              <span data-t="testerIssue">Issue</span>
+              <select id="tester-issue">
+                <option value="missed" data-t="testerMissed">Card stayed visible</option>
+                <option value="incorrectly_hidden" data-t="testerIncorrect">Card hidden by mistake</option>
+                <option value="other" data-t="testerOther">Other</option>
+              </select>
+            </label>
+            <label>
+              <span data-t="testerCategory">Card type</span>
+              <select id="tester-category">
+                <option value="unknown" data-t="testerUnknown">Not sure</option>
+                <option value="sponsored" data-t="sponsored">Sponsored</option>
+                <option value="people" data-t="people">People You May Know</option>
+                <option value="groups" data-t="groups">Suggested Groups</option>
+                <option value="pages" data-t="pages">Suggested Pages</option>
+                <option value="suggestedPosts" data-t="suggestedPosts">Suggested posts</option>
+                <option value="stories" data-t="stories">Suggested Stories</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" id="tester-export" class="tester-primary" data-t="testerExport">Export JSON</button>
+        </div>
+        <p id="tester-notice" role="status" hidden></p>
+      </div>
+    </details>
+
+    <section class="controls" aria-label="Feed filters">
+      <label class="row master" for="extensionEnabled">
+        <span class="copy"><strong data-t="master">Filtering</strong><small data-t="masterHint">Apply selected filters</small></span>
+        <input id="extensionEnabled" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="section-label" data-t="section">HIDE THESE CARDS</div>
+      <label class="row" for="filterSponsored">
+        <span class="copy"><strong data-t="sponsored">Sponsored</strong><small data-t="sponsoredHint">Paid posts with clear labels</small></span>
+        <input id="filterSponsored" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="row" for="filterSuggestedPosts">
+        <span class="copy"><strong data-t="suggestedPosts">Suggested posts</strong><small data-t="suggestedPostsHint">Suggested for you</small></span>
+        <input id="filterSuggestedPosts" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="row" for="filterPeopleYouMayKnow">
+        <span class="copy"><strong data-t="people">Friend suggestions</strong><small data-t="peopleHint">People You May Know</small></span>
+        <input id="filterPeopleYouMayKnow" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="row" for="filterSuggestedGroups">
+        <span class="copy"><strong data-t="groups">Suggested Groups</strong></span>
+        <input id="filterSuggestedGroups" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="row" for="filterSuggestedPages">
+        <span class="copy"><strong data-t="pages">Suggested Pages</strong></span>
+        <input id="filterSuggestedPages" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="row" for="filterSuggestedStories">
+        <span class="copy"><strong data-t="stories">Suggested Stories</strong></span>
+        <input id="filterSuggestedStories" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-heading">
+      <div class="dashboard-header">
+        <h2 id="rules-heading" data-t="rules">Rules</h2>
+        <button type="button" id="check-rules" data-t="checkRules">Check for updates</button>
+      </div>
+      <p><span id="rules-version"></span> · <span id="rules-count"></span></p>
+      <p id="rules-updated"></p>
+      <p id="rules-status" role="status"></p>
+    </section>
+    <footer><span class="status-dot"></span><span data-t="localOnly">Filters run on this device</span></footer>
+  </main>
+  <script src="../chrome-api.js"></script>
+  <script src="../content/rules/bundled.js"></script>
+  <script src="../content/rule-validator.js"></script>
+  <script src="../content/rule-registry.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
